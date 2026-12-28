@@ -1,0 +1,10 @@
+# Keep original local-only ENT source chunks out of the public repository.
+/assets/source-pdfs/ent/
+
+# Keep the original ENT slide pack with contact details local; publish only its redacted copy.
+/assets/lectures/ent-l07/slide-packs/ent-l07-001.bin
+
+# Local QA image and workstation artifacts.
+/layout3-qa-tablet.png
+.DS_Store
+Thumbs.db

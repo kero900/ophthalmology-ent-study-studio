@@ -1,0 +1,2 @@
+# Archived PDF and slide-pack chunks are binary payloads, not text files.
+*.bin binary

@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f6f2">
+  <meta name="description" content="A clinical study workspace for Ophthalmology and ENT with original lecture sources, separate question banks, and focused review tools.">
+  <title>Clinical Study Studio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%231d3a46'/%3E%3Cpath d='M10 26V14h3l7 7 7-7h3v12h-3v-7l-7 7-7-7v7z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./library.css">
+  <link rel="stylesheet" href="./study.css">
+  <link rel="stylesheet" href="./ospe.css">
+  <link rel="stylesheet" href="./spelling.css">
+  <link rel="stylesheet" href="./layout3.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="primary-drawer" aria-label="Main navigation" aria-hidden="true" inert>
+      <a class="brand" href="#view-dashboard" aria-label="Clinical Study Studio home" data-view="dashboard">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none"><rect x="1" y="1" width="38" height="38" rx="13" fill="currentColor"/><path d="M11 25V15h3.1l5.9 6.1 5.9-6.1H29v10h-3v-5.5l-6 5.9-6-5.9V25h-3Z" fill="#F8FAF6"/><circle cx="30.5" cy="10" r="2.5" fill="#9CD4C5"/></svg>
+        </span>
+        <span class="brand-name">Clinical <span>Study Studio</span></span>
+      </a>
+      <button class="drawer-close primary-drawer-close" type="button" data-close-drawers aria-label="Close navigation">×</button>
+
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="primary-nav" aria-label="Workspace">
+        <button class="nav-item is-active" type="button" data-view="dashboard" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="4" rx="1.6"/><rect x="13.5" y="10.5" width="7" height="10" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/></svg>
+          <span>Overview</span>
+        </button>
+        <button class="nav-item" type="button" data-view="library">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v17H7.5A2.5 2.5 0 0 0 5 21.5v-17Z"/><path d="M5 18.5A2.5 2.5 0 0 1 7.5 16H20M9 6h7M9 9h7"/></svg>
+          <span>Lecture library</span>
+          <span class="nav-count" aria-label="Library">↗</span>
+        </button>
+        <a class="nav-item" id="morning-review-nav" href="./morning-review/index.html" aria-label="Open Ophthalmology morning review">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="m7.5 12.5 3 3 6-7"/></svg>
+          <span>Morning review</span>
+          <span class="nav-count" aria-label="Morning review">↗</span>
+        </a>
+        <button class="nav-item" type="button" data-view="study">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"/><path d="M8 7h8M8 10h8M8 13h5"/><path d="m16.5 15 1.5 1.5 3-3"/></svg>
+          <span>Study room</span>
+        </button>
+        <button class="nav-item" type="button" data-view="spelling">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"/><path d="M8 8h8M8 12h6M8 16h4"/><path d="m15.5 14.5 1.7 1.7 3.3-3.7"/></svg>
+          <span>Spelling practice</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-note">
+          <span class="note-orbit" aria-hidden="true">✳</span>
+          <p>Small steps.<br><strong>Sound understanding.</strong></p>
+          <span class="note-ar" lang="ar" dir="rtl">خطوة بخطوة</span>
+        </div>
+        <div class="sidebar-foot"><span class="status-dot"></span> Your focused study space</div>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar" aria-label="Command bar">
+        <div class="topbar-context">
+          <button class="menu-toggle" id="main-menu-toggle" type="button" aria-label="Open navigation" aria-controls="primary-drawer" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div class="commandbar-identity"><span class="eyebrow" id="topbar-eyebrow">OPHTHALMOLOGY LIBRARY</span><span class="context-current" id="topbar-current">Overview</span><small id="topbar-lecture-count">18 lectures · 349 pages</small></div>
+        </div>
+        <div class="topbar-right">
+          <label class="discipline-switch"><span>SUBJECT</span><select id="discipline-switch" aria-label="Choose study subject"><option value="oph" selected>Ophthalmology</option><option value="ent">ENT</option></select></label>
+          <button class="command-button" id="lecture-drawer-toggle" type="button" aria-controls="lecture-drawer" aria-expanded="false"><span aria-hidden="true">▤</span> Lectures</button>
+          <button class="command-button command-button-primary" id="study-tools-toggle" type="button" aria-controls="study-tools-drawer" aria-expanded="false"><span aria-hidden="true">☷</span> Study tools</button>
+        </div>
+      </header>
+
+      <main id="main-content" class="main-content">
+        <section class="view-panel dashboard-view" id="view-dashboard" aria-labelledby="dashboard-title">
+          <div class="page-heading dashboard-heading">
+            <div>
+              <p class="section-kicker"><span class="kicker-line"></span> YOUR LEARNING SPACE</p>
+              <h1 id="dashboard-title">Make room for <em>understanding.</em></h1>
+              <p class="page-intro" id="dashboard-page-intro">A focused space for lecture sources, previous-cohort notes, question review, audio, and spelling practice.</p>
+            </div>
+            <div class="heading-date"><span class="date-icon" aria-hidden="true">◷</span><span>LEARN AT YOUR PACE</span></div>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="welcome-card" aria-labelledby="welcome-title">
+              <div class="welcome-art" aria-hidden="true"><span class="art-ring ring-one"></span><span class="art-ring ring-two"></span><span class="art-cross">+</span><span class="art-small-dot"></span><span class="art-arc"></span></div>
+              <div class="welcome-copy">
+                <span class="micro-label">A STEADY PRACTICE</span>
+                <h2 id="welcome-title">Study with <span>intention.</span></h2>
+                <p id="welcome-intro">Open your Ophthalmology lecture archive, then move into focused review whenever you’re ready.</p>
+                <div class="welcome-actions">
+                  <button class="button button-light" type="button" data-view="library">Explore lecture library <span aria-hidden="true">→</span></button>
+                  <button class="text-link text-link-light" type="button" data-view="study">Start a study session <span aria-hidden="true">↗</span></button>
+                </div>
+              </div>
+              <span class="welcome-index">01 <span>/</span> LEARN</span>
+            </section>
+
+            <section class="stats-card panel-card" aria-labelledby="stats-heading">
+              <div class="card-heading">
+                <div><span class="micro-label">YOUR MOMENTUM</span><h2 id="stats-heading">Learning at a glance</h2></div>
+                <span class="card-spark" aria-hidden="true">↗</span>
+              </div>
+              <div id="dashboard-stats" class="dashboard-stats" aria-live="polite">
+                <div class="stat-placeholder"><span class="stat-placeholder-mark">—</span><span class="stat-placeholder-label">LECTURES</span></div>
+                <div class="stat-placeholder"><span class="stat-placeholder-mark">—</span><span class="stat-placeholder-label">STUDY SESSIONS</span></div>
+                <div class="stat-placeholder"><span class="stat-placeholder-mark">—</span><span class="stat-placeholder-label">TOPIC AREAS</span></div>
+                <p class="empty-hint">Your learning activity will appear here.</p>
+              </div>
+            </section>
+          </div>
+
+          <div class="lower-grid">
+            <section class="recent-card panel-card" aria-labelledby="recent-heading">
+              <div class="card-heading">
+                <div><span class="micro-label">PICK UP WHERE YOU LEFT OFF</span><h2 id="recent-heading">Recently in your studio</h2></div>
+                <button class="quiet-link" type="button" data-view="library">View library <span aria-hidden="true">→</span></button>
+              </div>
+              <div id="dashboard-recent" class="dashboard-recent" aria-live="polite">
+                <div class="empty-state empty-recent">
+                  <span class="empty-icon" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M11 8.5h13l6 6v17H11v-23Z"/><path d="M24 8.5v6h6M16 20h9M16 24.5h9M16 29h5"/></svg></span>
+                  <div><strong>Your recent lectures will land here.</strong><span>Open the library to find a topic to explore.</span></div>
+                </div>
+              </div>
+            </section>
+            <aside class="principle-card" aria-label="A note on learning">
+              <span class="principle-symbol" aria-hidden="true">“</span>
+              <p>Build a little clarity<br>into every study session.</p>
+              <span class="principle-caption">THE STUDIO APPROACH <span lang="ar" dir="rtl">· تعلّم</span></span>
+              <span class="principle-lines" aria-hidden="true"></span>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view-panel library-view" id="view-library" aria-labelledby="library-title" hidden>
+          <div class="page-heading compact-heading">
+            <div>
+              <p class="section-kicker"><span class="kicker-line"></span> YOUR REFERENCE SHELF</p>
+              <h1 id="library-title">Lecture <em>library.</em></h1>
+              <p class="page-intro" id="library-page-intro">Browse lecture pages and separately indexed original PDF sources. Previous-cohort annotations are labeled by source and page where available.</p>
+            </div>
+            <span class="library-index">02 <span>/ 04</span></span>
+          </div>
+          <section class="ent-coverage-note panel-card" id="ent-coverage-note" hidden aria-labelledby="ent-coverage-title">
+            <div class="ent-coverage-heading"><div><span class="micro-label">ENT · SOURCE COVERAGE</span><h2 id="ent-coverage-title">Coverage is topic-by-topic</h2></div><span class="ent-coverage-count" id="ent-coverage-summary"></span></div>
+            <details class="ent-coverage-details"><summary>View the 14-topic syllabus crosswalk</summary><ul class="ent-coverage-list" id="ent-coverage-list"></ul></details>
+            <p class="ent-coverage-availability" id="ent-coverage-availability"></p>
+          </section>
+          <section class="library-tools panel-card" aria-label="Find a lecture">
+            <label class="search-wrap" for="lecture-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 4.2 4.2"/></svg><input id="lecture-search" type="search" placeholder="Search lecture titles or topics…" autocomplete="off"></label>
+            <label class="filter-wrap" for="subject-filter"><span>PROGRESS</span><select id="subject-filter" aria-label="Filter lectures by progress"><option value="all">All lectures</option><option value="new">Not started</option><option value="studying">In progress</option><option value="complete">Complete</option></select><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></label>
+          </section>
+          <div class="library-layout">
+            <section class="lecture-results" id="lecture-drawer" aria-labelledby="lecture-results-title" aria-hidden="true" inert>
+              <div class="subsection-heading"><div><span class="micro-label">YOUR MATERIALS</span><h2 id="lecture-results-title">Browse lectures</h2></div><span class="results-note">Select a lecture to open</span><button class="drawer-close" type="button" data-close-drawers aria-label="Close lecture list">×</button></div>
+              <div id="lecture-grid" class="lecture-grid" aria-live="polite">
+                <article class="lecture-placeholder">
+                  <span class="lecture-card-top"><span class="lecture-type">LECTURE</span><span class="lecture-card-arrow" aria-hidden="true">↗</span></span>
+                  <span class="lecture-placeholder-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M8 6h11l5 5v15H8V6Z"/><path d="M19 6v5h5M12 16h8M12 20h8"/></svg></span>
+                  <strong>Lectures will appear here</strong><span class="lecture-placeholder-copy">Your materials, organized and ready to revisit.</span>
+                  <span class="lecture-card-foot">— <span>SUBJECT</span></span>
+                </article>
+                <article class="lecture-placeholder lecture-placeholder-alt">
+                  <span class="lecture-card-top"><span class="lecture-type">STUDY NOTES</span><span class="lecture-card-arrow" aria-hidden="true">↗</span></span>
+                  <span class="lecture-placeholder-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M6 9.5A3.5 3.5 0 0 1 9.5 6H26v19H9.5A3.5 3.5 0 0 0 6 28V9.5Z"/><path d="M11 12h9M11 16h9M11 20h6"/></svg></span>
+                  <strong>A shelf for what matters</strong><span class="lecture-placeholder-copy">Find an idea, then take it into a study session.</span>
+                  <span class="lecture-card-foot">— <span>EXPLORE</span></span>
+                </article>
+              </div>
+            </section>
+            <aside class="lecture-detail-column" aria-label="Lecture details">
+              <section class="viewer-panel panel-card" id="lecture-viewer" aria-live="polite">
+                <div class="viewer-placeholder">
+                  <span class="viewer-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M13 8h16l8 8v24H13V8Z"/><path d="M29 8v9h8M19 24h12M19 29h12M19 34h7"/></svg></span>
+                  <span class="micro-label">LECTURE VIEWER</span>
+                  <strong>Choose a lecture to begin.</strong>
+                  <span>Its details and learning material will appear in this space.</span>
+                </div>
+              </section>
+              <section class="supplemental-panel" id="supplemental-notes" aria-label="Supplemental notes">
+                <div class="supplemental-heading"><span class="supplemental-bullet"></span><span class="micro-label">SUPPLEMENTAL NOTES</span></div>
+                <p>Select a lecture to see its review-source annotations, with their source page and version.</p>
+              </section>
+            </aside>
+          </div>
+          <section class="reader-lower-tools" aria-label="Study tools for the selected lecture">
+            <div class="reader-progress" aria-live="polite">
+              <div class="reader-progress-copy"><span>Lecture progress</span><span id="reader-progress-label">Choose a lecture to begin</span><button class="reader-tools-toggle" id="reader-tools-toggle" type="button" aria-controls="reader-commandbar" aria-expanded="true" aria-label="Hide quick study tools"><span aria-hidden="true">−</span><span>Hide tools</span></button></div>
+              <div class="reader-progress-track" role="progressbar" aria-label="Lecture page progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="reader-progress-fill"></span></div>
+            </div>
+            <nav class="reader-commandbar" id="reader-commandbar" aria-label="Quick study tools">
+              <button type="button" data-tool-action="explanation"><span aria-hidden="true">▤</span><span>Explanation</span></button>
+              <button type="button" data-tool-action="notes"><span aria-hidden="true">▧</span><span>Previous-cohort notes</span></button>
+              <button type="button" data-tool-action="audio"><span aria-hidden="true">◖))</span><span>Audio</span></button>
+              <button type="button" data-tool-action="mcq-ospe"><span aria-hidden="true">◈</span><span>MCQ / OSPE</span></button>
+              <button type="button" data-tool-action="spelling"><span aria-hidden="true">Aa</span><span>Spelling</span></button>
+            </nav>
+          </section>
+        </section>
+
+        <section class="view-panel study-view" id="view-study" aria-labelledby="study-title" hidden>
+          <div class="page-heading compact-heading">
+            <div>
+              <p class="section-kicker"><span class="kicker-line"></span> FOCUSED PRACTICE</p>
+              <h1 id="study-title">Study <em>room.</em></h1>
+              <p class="page-intro" id="study-page-intro">Practice from the selected subject’s separate MCQ/OSPE source bank; explanations and key status remain visible when present.</p>
+            </div>
+            <span class="library-index">03 <span>/ 04</span></span>
+          </div>
+          <section id="study-controls" class="study-controls panel-card" aria-label="Study session controls">
+            <div class="control-placeholder"><span class="control-icon" aria-hidden="true">⌘</span><div><span class="micro-label">SESSION SETUP</span><strong>Choose a topic to shape your session.</strong></div></div>
+            <span class="control-hint">A steady pace is a good pace.</span>
+          </section>
+          <section id="study-content" class="study-content" aria-live="polite" aria-label="Study cards">
+            <div class="study-empty panel-card">
+              <div class="study-empty-art" aria-hidden="true"><span class="study-card-back"></span><span class="study-card-front"><i></i><i></i><i></i></span><span class="study-art-star">✳</span></div>
+              <span class="micro-label">YOUR FOCUSED SPACE</span>
+              <h2>One idea, <em>at a time.</em></h2>
+              <p>Choose a lecture or topic above and your study cards will appear here.</p>
+            </div>
+          </section>
+          <nav id="study-navigation" class="study-navigation" aria-label="Study card navigation">
+            <span class="study-navigation-label"><span class="status-dot"></span> SESSION NAVIGATION</span>
+            <span class="study-navigation-placeholder">Card controls will appear here</span>
+            <span class="study-count-placeholder">— / —</span>
+          </nav>
+          <section id="original-ospe-bank" class="original-ospe-bank" aria-label="Original OSPE bank">
+            <div class="ospe-bank-placeholder"><span class="micro-label">ORIGINAL OSPE BANK</span><p>OSPE practice materials will appear here.</p></div>
+          </section>
+        </section>
+
+        <section class="view-panel spelling-view" id="view-spelling" aria-labelledby="spelling-title" hidden>
+          <div class="page-heading compact-heading">
+            <div>
+              <p class="section-kicker"><span class="kicker-line"></span> LANGUAGE &amp; RECALL</p>
+              <h1 id="spelling-title">Spelling <em>practice.</em></h1>
+              <p class="page-intro">A quiet space to sharpen recall and build confidence with clinical terms.</p>
+            </div>
+            <span class="library-index">04 <span>/ 04</span></span>
+          </div>
+          <div class="spelling-layout">
+            <section class="spelling-card panel-card" aria-labelledby="spelling-title">
+              <div class="spelling-card-heading"><span class="micro-label">PRACTICE BY TYPING</span><span class="spelling-language"><span lang="ar" dir="rtl">العربية</span><span class="language-separator">·</span> English</span></div>
+              <div class="spelling-intro-art" aria-hidden="true"><span class="spelling-orbit"></span><span class="spelling-letter">Aa</span><span class="spelling-spark">✳</span></div>
+              <h2 id="spelling-prompt-title">Find your words.</h2>
+              <p class="spelling-description">Type an English clinical term to break it into three spelling chunks and hear each part.</p>
+              <form id="spelling-form" class="spelling-form">
+                <label for="spelling-input">CLINICAL TERM</label>
+                <div class="spelling-input-row"><input id="spelling-input" name="answer" type="text" placeholder="Type a clinical term…" autocomplete="off" aria-describedby="spelling-help"><button class="button button-primary" type="submit">Break it down <span aria-hidden="true">→</span></button></div>
+                <span id="spelling-help" class="form-help">تقسيم للتهجئة، وليس اختبارًا لصحة الكلمة. قد يختلف نطق الأجزاء بحسب صوت الجهاز.</span>
+              </form>
+              <div id="spelling-result" class="spelling-result" aria-live="polite">
+                <span class="result-mark" aria-hidden="true">✳</span><span>Your feedback will appear here.</span>
+              </div>
+            </section>
+            <aside class="spelling-side-note"><span class="micro-label">A NOTE TO SELF</span><p>Accuracy grows through<br><em>patient repetition.</em></p><span class="side-note-rule"></span><span class="side-note-ar" lang="ar" dir="rtl">الممارسة تصنع الفرق</span></aside>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer"><span>CLINICAL STUDY STUDIO</span><span class="footer-center"><i></i> A space to learn with care</span><span class="footer-lang" lang="ar" dir="rtl">مساحة للتعلّم</span></footer>
+    </div>
+  </div>
+
+  <button id="drawer-backdrop" class="drawer-backdrop" type="button" aria-label="Close open panel" hidden></button>
+  <aside class="study-tools-drawer" id="study-tools-drawer" aria-label="Study tools" aria-hidden="true" inert>
+    <header class="drawer-heading"><div><span class="micro-label" id="study-tools-subject">OPHTHALMOLOGY</span><h2>Study tools</h2></div><button class="drawer-close" type="button" data-close-drawers aria-label="Close study tools">×</button></header>
+    <p class="drawer-intro">Choose a tool. Your lecture PDFs and source notes stay in the library.</p>
+    <div class="study-tools-list">
+      <button type="button" data-tool-action="explanation"><span class="drawer-tool-icon">▤</span><span><strong>Explanation</strong><small>Lecture main points and source notes</small></span><span class="drawer-arrow">›</span></button>
+      <button type="button" data-tool-action="notes"><span class="drawer-tool-icon">▧</span><span><strong>Previous-cohort notes</strong><small>Open notes with their source kept separate</small></span><span class="drawer-arrow">›</span></button>
+      <button type="button" data-tool-action="audio"><span class="drawer-tool-icon">◖))</span><span><strong>Audio</strong><small>Read lecture content in English + Arabic</small></span><span class="drawer-arrow">›</span></button>
+      <button type="button" data-tool-action="mcq-ospe"><span class="drawer-tool-icon">◈</span><span><strong>MCQ / OSPE</strong><small>Questions, images, answers, explanations</small></span><span class="drawer-arrow">›</span></button>
+      <button type="button" data-tool-action="spelling"><span class="drawer-tool-icon">Aa</span><span><strong>Spelling</strong><small>Three-part chunking and writing practice</small></span><span class="drawer-arrow">›</span></button>
+    </div>
+  </aside>
+
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button class="mobile-nav-item" id="mobile-library-button" type="button" data-view="library" aria-label="Open lecture library"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v17H7.5A2.5 2.5 0 0 0 5 21.5v-17Z"/><path d="M5 18.5A2.5 2.5 0 0 1 7.5 16H20M9 6h7M9 9h7"/></svg><span>Library</span></button>
+    <button class="mobile-nav-item" id="mobile-more-button" type="button" aria-controls="study-tools-drawer" aria-expanded="false"><span class="mobile-more-icon" aria-hidden="true">···</span><span>More</span></button>
+  </nav>
+
+  <div id="app-notice" class="app-notice" role="status" aria-live="polite" aria-atomic="true"></div>
+  <script src="./lecture-data.js" defer></script>
+  <script src="./ent-lecture-data.js" defer></script>
+  <script src="./cohort-notes-data.js" defer></script>
+  <script src="./source-lecture-data.js" defer></script>
+  <script src="./ent-source-lecture-data.js" defer></script>
+  <script src="./study-data.js" defer></script>
+  <script src="./ospe-data.js" defer></script>
+  <script src="./ent-ospe-data.js" defer></script>
+  <script src="./app.js" defer></script>
+  <script src="./library.js" defer></script>
+  <script src="./study.js" defer></script>
+  <script src="./ospe.js" defer></script>
+  <script src="./layout3.js" defer></script>
+</body>
+</html>

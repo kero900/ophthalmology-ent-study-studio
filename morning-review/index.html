@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>مراجعة Ophthalmology الصباحية — Ophthalmology Morning Review</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b6e73'/><text x='16' y='22' font-size='17' text-anchor='middle' fill='%23fff'>👁</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="morning" data-font="md" data-subject="ophth">
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <button class="icon-btn sidebar-toggle" id="sidebarToggle" aria-label="إظهار أو إخفاء القائمة" title="القائمة">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="brand-mark" aria-hidden="true">👁</div>
+        <div class="brand-text">
+          <h1>مراجعة Ophthalmology الصباحية</h1>
+          <span class="brand-sub" id="brandSub">Ophthalmology • 790 بطاقة + 336 صورة OSCE/OSPE</span>
+          <a class="morning-library-link" href="../index.html">↗ مكتبة المحاضرات</a>
+        </div>
+      </div>
+
+      <!-- Mode Tabs (Ophthalmology) -->
+      <nav class="mode-tabs" id="ophthModeTabs" role="tablist" aria-label="أوضاع المراجعة">
+        <button class="mode-tab active" data-view="flashcards" role="tab" aria-selected="true">
+          <span class="tab-dot"></span>البطاقات الذكية (MCQ)
+        </button>
+        <button class="mode-tab tab-osce" data-view="osce" role="tab" aria-selected="false">
+          أطلس OSCE والأجهزة 📸
+        </button>
+        <button class="mode-tab tab-mainpoints" data-view="mainpoints" role="tab" aria-selected="false">
+          تفصيص المحاضرات 📋
+        </button>
+        <button class="mode-tab" data-view="confusables" role="tab" aria-selected="false">
+          المتشابهات ⚖️
+        </button>
+        <button class="mode-tab" data-view="cheatsheet" role="tab" aria-selected="false">
+          الزبدة والأرقام ⏱️
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="global-progress" id="globalProgressWrap" title="إجمالي البطاقات التي أتقنتها من أصل 790">
+          <span class="gp-label">الإتقان</span>
+          <strong id="globalMasteredText">0 / 790</strong>
+          <div class="gp-bar"><div class="gp-fill" id="globalMasteredFill"></div></div>
+        </div>
+        <div class="font-controls" role="group" aria-label="حجم الخط">
+          <button class="icon-btn small" id="fontDown" title="تصغير الخط">A-</button>
+          <button class="icon-btn small" id="fontUp" title="تكبير الخط">A+</button>
+        </div>
+        <button class="icon-btn" id="themeToggle" title="تبديل الوضع الصباحي / الليلي">🌙</button>
+      </div>
+    </header>
+
+    <!-- Main 2-Column Landscape Workspace -->
+    <div class="workspace">
+      <!-- Sidebar (Ophthalmology Decks & 9 Clinical Clusters) -->
+      <aside class="sidebar" id="sidebar" aria-label="المسارات والأقسام">
+        <div class="search-box">
+          <input type="search" id="searchInput" placeholder="ابحث (مثل glaucoma, 90D, slit lamp, CRAO)..." autocomplete="off">
+          <button class="search-clear" id="searchClear" hidden aria-label="مسح البحث">×</button>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="section-heading">مسارات المراجعة السريعة</div>
+          <div class="deck-list" id="smartDeckList"></div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="section-heading">أقسام العيون المرتبة (L01–L14 + OSCE)</div>
+          <div class="deck-list" id="clusterDeckList"></div>
+        </div>
+      </aside>
+
+      <!-- Main Stage -->
+      <main class="main-stage" id="mainStage">
+        <!-- VIEW 1: UNIFIED FLASHCARDS (MCQ FIRST -> OSCE -> MERGED LECTURES -> CHEAT) -->
+        <section id="view-flashcards" class="view-panel active">
+          <div class="stage-bar">
+            <div class="stage-title-wrap">
+              <span class="stage-kicker">مساحة المراجعة</span>
+              <h2 id="activeDeckTitle">كل بطاقات المراجعة (790 بطاقة)</h2>
+              <span class="deck-counter" id="cardPositionText">1 / 790 — ١. أسئلة MCQ</span>
+            </div>
+
+            <div class="stage-controls">
+              <div class="filter-pills" id="subFilterPills" role="group" aria-label="تصفية سريعة">
+                <button class="pill active" data-filter="all">الكل</button>
+                <button class="pill pill-hot" data-filter="review">أعدها لي 🔁</button>
+                <button class="pill pill-star" data-filter="images">بها صورة 📸</button>
+                <button class="pill" data-filter="unmastered">المتبقي</button>
+              </div>
+
+              <div class="voice-controls">
+                <button class="ctrl-btn voice-btn" id="speakQBtn" title="قراءة البطاقة كاملة بصوت بشري (السؤال + الإجابة + الشرح)">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                  <span>اقرأ الكل</span>
+                </button>
+                <button class="ctrl-btn speed-btn" id="speedBtn" title="تغيير سرعة الصوت">1.0x طبيعي</button>
+                <button class="ctrl-btn auto-btn" id="autoPlayBtn" title="القراءة التلقائية عند السحب لكل بطاقة جديدة">
+                  <span id="autoPlayIcon">▶</span>
+                  <span id="autoPlayLabel">تلقائي</span>
+                </button>
+              </div>
+
+              <button class="ctrl-btn toggle-ar-btn active" id="toggleArBtn" title="إظهار أو إخفاء ترجمة السؤال بالعربي">
+                ترجمة ✓
+              </button>
+            </div>
+          </div>
+
+          <div class="deck-progress-track">
+            <div class="deck-progress-fill" id="deckProgressFill"></div>
+          </div>
+
+          <div class="autoread-banner" id="autoReadBanner" hidden>
+            <span class="pulse-dot"></span>
+            <span id="autoReadStatusText">القراءة التلقائية تعمل — يقرأ البطاقة الآن...</span>
+            <button class="banner-stop-btn" id="autoReadStopBtn">إيقاف</button>
+          </div>
+
+          <!-- Live Sticky 4-Stage Now-Reading Bar -->
+          <div class="now-reading-bar" id="nowReadingBar" hidden role="status" aria-live="polite">
+            <div class="nr-top">
+              <span class="pulse-dot"></span>
+              <span class="nr-label" id="nowReadingText">🔊 يقرأ الآن: السؤال</span>
+              <button type="button" class="nr-stop-btn" id="nowReadingStopBtn">⏹ إيقاف</button>
+            </div>
+            <div class="nr-steps" id="nowReadingSteps">
+              <button type="button" class="nr-step" data-nr-stage="question">١. السؤال</button>
+              <button type="button" class="nr-step" data-nr-stage="answer">٢. الإجابة</button>
+              <button type="button" class="nr-step" data-nr-stage="why">٣. السبب والخيارات</button>
+              <button type="button" class="nr-step" data-nr-stage="spot">٤. المفتاحية</button>
+            </div>
+          </div>
+
+          <div class="empty-state" id="emptyState" hidden>
+            <div class="empty-icon">✨</div>
+            <h3 id="emptyTitle">ما في بطاقات هنا حاليًا!</h3>
+            <p id="emptyDesc">جرّب تبديل الفلتر إلى «الكل» أو اختيار مسار آخر من القائمة.</p>
+            <button class="primary-btn" id="resetFilterBtn">عرض جميع بطاقات القسم</button>
+          </div>
+
+          <!-- THE FLASHCARD -->
+          <div class="card-stage-wrap" id="cardStageWrap">
+            <article class="flashcard" id="flashcard">
+              <div class="swipe-stamp stamp-right" id="stampRight" aria-hidden="true">✅ فهمتها</div>
+              <div class="swipe-stamp stamp-left" id="stampLeft" aria-hidden="true">🔁 أعدها لي</div>
+
+              <!-- Card Top Meta Row -->
+              <div class="card-meta">
+                <div class="meta-badges">
+                  <span class="badge badge-unit" id="cardUnitBadge">L01</span>
+                  <span class="badge badge-cluster" id="cardClusterBadge">التشريح والانكسار</span>
+                  <span class="badge badge-source" id="cardSourceBadge">Highlighted</span>
+                  <span class="badge badge-formative" id="cardSpecialBadge" hidden>⭐ Females / Handwritten</span>
+                  <span class="badge badge-status" id="cardStatusBadge" hidden>متقن ✓</span>
+                </div>
+                <div class="meta-actions">
+                  <span class="card-id-tag" id="cardIdTag">#1</span>
+                  <button class="star-btn" id="starBtn" aria-label="إضافة للمفضلة" title="حفظ في المفضلة">☆</button>
+                </div>
+              </div>
+
+              <!-- Question & Clinical Photo Section -->
+              <div class="card-question-wrap" id="cardQuestionBox">
+                <div class="en-question" id="enQuestion" dir="ltr"></div>
+
+                <!-- Real Clinical / Ophthalmic Equipment Photo (Tap to Zoom!) -->
+                <div class="card-diagram-wrap" id="cardImgWrap" hidden>
+                  <img id="cardImg" class="card-diagram-img" alt="Ophthalmology Clinical or Equipment Image" loading="eager">
+                  <div class="card-diagram-footer">
+                    <span class="card-diagram-cap" id="cardImgCap">صورة سريرية / جهاز من المحاضرة</span>
+                    <button type="button" class="zoom-img-btn" id="zoomCardImgBtn">🔍 تكبير الصورة</button>
+                  </div>
+                </div>
+
+                <!-- 4-Option MCQ Choices (Correct choice highlighted immediately — no hidden reveal!) -->
+                <div class="mcq-options-grid" id="mcqOptionsList" dir="ltr" hidden></div>
+
+                <!-- Key/Tricky English Vocab Chips -->
+                <div class="vocab-strip" id="vocabStrip">
+                  <div class="vocab-label">مفاتيح الكلمات الإنجليزية (اضغط على أي كلمة لنطقها ومعناها):</div>
+                  <div class="vocab-chips" id="vocabChips"></div>
+                </div>
+
+                <!-- Arabic Translation of Question -->
+                <div class="ar-question-box" id="arQuestionBox">
+                  <span class="ar-tag">معنى السؤال:</span>
+                  <p id="arQuestion"></p>
+                </div>
+              </div>
+
+              <!-- Full Answer & Complete Explanation (ALWAYS VISIBLE IMMEDIATELY) -->
+              <div class="card-back" id="cardBack">
+                <div class="answer-banner" id="cardAnswerBox">
+                  <div class="answer-main">
+                    <div class="answer-label" id="answerLabelText">الإجابة الصحيحة</div>
+                    <div class="en-answer-row">
+                      <div class="en-answer" id="enAnswer" dir="ltr"></div>
+                      <button class="speak-ans-btn" id="speakABtn" title="نطق الإجابة بالإنجليزية">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                        <span>انطق الإجابة</span>
+                      </button>
+                    </div>
+                    <div class="ar-answer" id="arAnswer"></div>
+                  </div>
+                </div>
+
+                <!-- 2-Column Side-by-Side Explanation Grid (Tablet Landscape Optimized) -->
+                <div class="explain-grid">
+                  <div class="explain-card explain-why" id="cardWhyBox">
+                    <div class="explain-head">
+                      <span class="ex-icon">💡</span>
+                      <h3 id="explainWhyTitle">السبب واستبعاد الخيارات الخاطئة — Why Right &amp; Why Wrong</h3>
+                      <button type="button" class="speak-sec-btn" id="speakWhyBtn" title="قراءة الشرح فقط">🔊 الشرح</button>
+                    </div>
+                    <p id="explainWhy" dir="ltr"></p>
+                  </div>
+
+                  <div class="explain-card explain-spot" id="cardSpotBox">
+                    <div class="explain-head">
+                      <span class="ex-icon">🎯</span>
+                      <h3 id="explainSpotTitle">مفتاح الامتحان وتحديدات المحاضرة — Exam Cue &amp; OSCE Pearl</h3>
+                      <button type="button" class="speak-sec-btn" id="speakSpotBtn" title="قراءة مفتاح الامتحان فقط">🔊 المفتاحية</button>
+                    </div>
+                    <p id="explainSpot" dir="ltr"></p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="swipe-hint-bar" id="swipeHintBar">
+            <span class="hint-right">👉 اسحب يمينًا: فهمتها</span>
+            <span class="hint-sep">•</span>
+            <span class="hint-left">👈 اسحب يسارًا: أعدها لي</span>
+            <span class="hint-sep">•</span>
+            <span class="hint-dt">👆 نقرتين على أي جملة: قراءة + ترجمة</span>
+          </div>
+
+          <!-- Bottom Navigation & Self-Rating Dock -->
+          <div class="card-dock" id="cardDock">
+            <button class="nav-btn" id="prevBtn" title="البطاقة السابقة">
+              <span>→ السابق</span>
+            </button>
+
+            <div class="rating-group">
+              <button class="rate-btn rate-again" id="markReviewBtn" title="أو اسحب البطاقة يسارًا">
+                <span>🔁 أعدها لي</span>
+              </button>
+              <button class="rate-btn rate-good" id="markMasteredBtn" title="أو اسحب البطاقة يمينًا">
+                <span>✅ فهمتها</span>
+              </button>
+            </div>
+
+            <button class="nav-btn" id="nextBtn" title="البطاقة التالية">
+              <span>التالي ←</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- VIEW 2: OSCE VISUAL & EQUIPMENT PRACTICE ATLAS (149 CURATED IMAGES) -->
+        <section id="view-osce" class="view-panel" hidden>
+          <div class="panel-header">
+            <div>
+              <h2>أطلس الـ OSPE/OSCE البصري والأجهزة — 336 صورة (187 محطة OSPE رسمية مطلوبة + 149 من المحاضرات)</h2>
+              <p>الصور الرسمية المطلوبة لاختبار الـ OSPE (بعد استبعاد الـ14 صفًّا المحذوفة بدقة) بأولوية كاملة في الأعلى مع شارات imp، متبوعةً بصور المحاضرات ومعامل المهارات. اضغط على أي صورة لتكبيرها، أو نقرتين على أي جملة للنطق والترجمة.</p>
+            </div>
+            <input type="search" class="panel-search" id="osceSearch" placeholder="ابحث (مثل slit lamp, 90D, dendritic, cherry red, chalazion)...">
+          </div>
+          <div class="osce-filter-bar" id="osceFilterBar">
+            <button type="button" class="osce-chip active" data-osce-group="all">الكل (336)</button>
+            <button type="button" class="osce-chip" data-osce-group="official_ospe">⭐ مطلوب في OSPE فقط (187)</button>
+            <button type="button" class="osce-chip" data-osce-group="equipment">🔬 الأجهزة والمعدات (72)</button>
+            <button type="button" class="osce-chip" data-osce-group="anterior">👁️ القسم الأمامي والجفون (161)</button>
+            <button type="button" class="osce-chip" data-osce-group="posterior">🔴 الشبكية والعصب البصري (54)</button>
+            <button type="button" class="osce-chip" data-osce-group="trauma_sys">⚡ الرضوض والأطفال والباطنة (49)</button>
+          </div>
+          <div class="osce-grid" id="osceGrid"></div>
+        </section>
+
+        <!-- VIEW 3: LECTURE DISSECTION L01–L14 (FEMALES + MALES + HANDWRITTEN + PHOTOS) -->
+        <section id="view-mainpoints" class="view-panel" hidden>
+          <div class="panel-header">
+            <div>
+              <h2>تفصيص محاضرات العيون الشامل — L01 إلى L14 (Females + Males + خط اليد)</h2>
+              <p>مراجعة منظّمة لكل المحاضرات الـ 14 مع شارات التحديد (Females / Males / Highlighted / Handwritten ★) والصور السريرية المدمجة. اضغط 🔊 لسماع زبدة أي محاضرة، أو نقرتين على أي نقطة للنطق والترجمة.</p>
+            </div>
+            <input type="search" class="panel-search" id="mainpointsSearch" placeholder="ابحث في المحاضرات (مثل uveitis, cataract, RAPD, papilledema)...">
+          </div>
+          <div class="mp-jump-bar" id="mainpointsJumpBar" aria-label="القفز السريع للمحاضرات"></div>
+          <div class="mp-list" id="mainpointsContainer"></div>
+        </section>
+
+        <!-- VIEW 4: CONFUSABLES DICTIONARY (74 PAIRS) -->
+        <section id="view-confusables" class="view-panel" hidden>
+          <div class="panel-header">
+            <div>
+              <h2>قاموس المتشابهات الخادعة في طب العيون (74 زوجًا)</h2>
+              <p>أكثر المصطلحات المتقاربة التي تتكرر كفخاخ في أسئلة الـ MCQ والـ OSCE — اضغط على أي مصطلح لنطقه ومعرفة الفرق فورًا.</p>
+            </div>
+            <input type="search" class="panel-search" id="confusableSearch" placeholder="ابحث في المتشابهات (مثل episcleritis, chalazion, CRAO, HSV)...">
+          </div>
+          <div class="confusables-grid" id="confusablesGrid"></div>
+        </section>
+
+        <!-- VIEW 5: CHEAT SHEET (89 GOLDEN NUMBERS + 6 MASTER TABLES) -->
+        <section id="view-cheatsheet" class="view-panel" hidden>
+          <div class="panel-header">
+            <div>
+              <h2>ورقة الزبدة والأرقام الذهبية لآخر 10 دقائق</h2>
+              <p>12 قاعدة حفظ سريعة (Iris Tips &amp; Tricks) + 89 رقمًا وقياسًا ذهبيًا + 6 جداول مقارنة سريرية شاملة (العين الحمراء الحادة، انسدادات الشبكية، التهاب الحجاج، قرح القرنية، اضطرابات الحدقة، الجلوكوما والساد).</p>
+            </div>
+          </div>
+
+          <div class="cheat-section" id="irisTricksSection">
+            <h3 class="cheat-subheading">⚡ 12 قاعدة حفظ سريعة (IrisEyeQuiz Tips &amp; Tricks)</h3>
+            <div class="numbers-grid" id="tricksGrid"></div>
+          </div>
+
+          <div class="cheat-section">
+            <h3 class="cheat-subheading">📊 جداول المقارنة الذهبية (الفرق في لمحة)</h3>
+            <div class="comparisons-grid" id="comparisonsGrid"></div>
+          </div>
+
+          <div class="cheat-section">
+            <h3 class="cheat-subheading">⏱️ الأرقام والقياسات للمراجعة (89 رقمًا)</h3>
+            <div class="numbers-grid" id="numbersGrid"></div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Sidebar backdrop on narrow screens -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+  <!-- Lightbox Modal for Clinical & Equipment Photo Inspection -->
+  <div class="img-modal" id="imgModal" hidden role="dialog" aria-modal="true" aria-label="تكبير الصورة السريرية">
+    <div class="img-modal-box">
+      <button type="button" class="img-modal-close" id="imgModalClose" aria-label="إغلاق">×</button>
+      <img id="imgModalPic" src="" alt="Clinical Image Zoom">
+      <div class="img-modal-cap" id="imgModalCap"></div>
+    </div>
+  </div>
+
+  <!-- Floating Double-Tap Sentence Reader & Arabic Translation Card -->
+  <div class="dt-reader-card" id="dtReaderCard" hidden role="status" aria-live="polite">
+    <div class="dt-reader-head">
+      <span class="dt-badge">🔊 قراءة + ترجمة فورية</span>
+      <div class="dt-actions">
+        <button type="button" class="dt-icon-btn" id="dtReplayBtn" title="إعادة قراءة الجملة">↻</button>
+        <button type="button" class="dt-icon-btn" id="dtCloseBtn" aria-label="إغلاق">×</button>
+      </div>
+    </div>
+    <div class="dt-en" id="dtEnText" dir="ltr"></div>
+    <div class="dt-ar" id="dtArText"></div>
+  </div>
+
+  <!-- Quick Undo Toast after Swipe / Rating -->
+  <div class="undo-toast" id="undoToast" hidden role="status" aria-live="polite">
+    <span class="undo-msg" id="undoMsg">تم حفظ البطاقة</span>
+    <button type="button" class="undo-btn" id="undoBtn">تراجع ↩</button>
+  </div>
+
+  <script src="cheatsheet-data.js"></script>
+  <script src="flashcards-data.js"></script>
+  <script src="osce-data.js"></script>
+  <script src="mainpoints-data.js"></script>
+  <script src="audio-manifest.js"></script>
+  <script src="source-map-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
