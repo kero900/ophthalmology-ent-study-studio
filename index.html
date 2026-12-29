@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="./ospe.css">
   <link rel="stylesheet" href="./spelling.css">
   <link rel="stylesheet" href="./layout3.css">
+  <link rel="stylesheet" href="./practice-home.css?v=20261229">
 </head>
 <body>
   <div class="app-shell">
@@ -40,6 +41,11 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="m7.5 12.5 3 3 6-7"/></svg>
           <span>Morning review</span>
           <span class="nav-count" aria-label="Morning review">↗</span>
+        </a>
+        <a class="nav-item" data-practice-mode="ospe" href="./practice.html?mode=ospe&amp;subject=oph" aria-label="Open self-test practice">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h12A2.5 2.5 0 0 1 20.5 7v10A2.5 2.5 0 0 1 18 19.5H6A2.5 2.5 0 0 1 3.5 17V7A2.5 2.5 0 0 1 6 4.5Z"/><path d="m8 12 2.2 2.2L16 8.5M7 3v3M17 3v3"/></svg>
+          <span>Self-test practice</span>
+          <span class="nav-count" aria-label="Practice">↗</span>
         </a>
         <button class="nav-item" type="button" data-view="study">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"/><path d="M8 7h8M8 10h8M8 13h5"/><path d="m16.5 15 1.5 1.5 3-3"/></svg>
@@ -73,68 +79,29 @@
           <label class="discipline-switch"><span>SUBJECT</span><select id="discipline-switch" aria-label="Choose study subject"><option value="oph" selected>Ophthalmology</option><option value="ent">ENT</option></select></label>
           <button class="command-button" id="lecture-drawer-toggle" type="button" aria-controls="lecture-drawer" aria-expanded="false"><span aria-hidden="true">▤</span> Lectures</button>
           <button class="command-button command-button-primary" id="study-tools-toggle" type="button" aria-controls="study-tools-drawer" aria-expanded="false"><span aria-hidden="true">☷</span> Study tools</button>
+          <a class="command-button command-button-practice" data-practice-mode="ospe" href="./practice.html?mode=ospe&amp;subject=oph"><span aria-hidden="true">◈</span> Practice</a>
         </div>
       </header>
 
       <main id="main-content" class="main-content">
         <section class="view-panel dashboard-view" id="view-dashboard" aria-labelledby="dashboard-title">
-          <div class="page-heading dashboard-heading">
-            <div>
-              <p class="section-kicker"><span class="kicker-line"></span> YOUR LEARNING SPACE</p>
-              <h1 id="dashboard-title">Make room for <em>understanding.</em></h1>
-              <p class="page-intro" id="dashboard-page-intro">A focused space for lecture sources, previous-cohort notes, question review, audio, and spelling practice.</p>
+          <div class="practice-hub" dir="rtl">
+            <div class="practice-hub-heading">
+              <span class="micro-label">تدريب مباشر · اختر وابدأ</span>
+              <h1 id="dashboard-title">اختبر نفسك الآن</h1>
+              <p id="dashboard-page-intro">ابدأ بالعملي المصوّر OSPE، أو اختر أسئلة MCQ. تظهر الإجابة والشرح بعد المحاولة عند توفرهما.</p>
             </div>
-            <div class="heading-date"><span class="date-icon" aria-hidden="true">◷</span><span>LEARN AT YOUR PACE</span></div>
-          </div>
-
-          <div class="dashboard-grid">
-            <section class="welcome-card" aria-labelledby="welcome-title">
-              <div class="welcome-art" aria-hidden="true"><span class="art-ring ring-one"></span><span class="art-ring ring-two"></span><span class="art-cross">+</span><span class="art-small-dot"></span><span class="art-arc"></span></div>
-              <div class="welcome-copy">
-                <span class="micro-label">A STEADY PRACTICE</span>
-                <h2 id="welcome-title">Study with <span>intention.</span></h2>
-                <p id="welcome-intro">Open your Ophthalmology lecture archive, then move into focused review whenever you’re ready.</p>
-                <div class="welcome-actions">
-                  <button class="button button-light" type="button" data-view="library">Explore lecture library <span aria-hidden="true">→</span></button>
-                  <button class="text-link text-link-light" type="button" data-view="study">Start a study session <span aria-hidden="true">↗</span></button>
-                </div>
-              </div>
-              <span class="welcome-index">01 <span>/</span> LEARN</span>
-            </section>
-
-            <section class="stats-card panel-card" aria-labelledby="stats-heading">
-              <div class="card-heading">
-                <div><span class="micro-label">YOUR MOMENTUM</span><h2 id="stats-heading">Learning at a glance</h2></div>
-                <span class="card-spark" aria-hidden="true">↗</span>
-              </div>
-              <div id="dashboard-stats" class="dashboard-stats" aria-live="polite">
-                <div class="stat-placeholder"><span class="stat-placeholder-mark">—</span><span class="stat-placeholder-label">LECTURES</span></div>
-                <div class="stat-placeholder"><span class="stat-placeholder-mark">—</span><span class="stat-placeholder-label">STUDY SESSIONS</span></div>
-                <div class="stat-placeholder"><span class="stat-placeholder-mark">—</span><span class="stat-placeholder-label">TOPIC AREAS</span></div>
-                <p class="empty-hint">Your learning activity will appear here.</p>
-              </div>
-            </section>
-          </div>
-
-          <div class="lower-grid">
-            <section class="recent-card panel-card" aria-labelledby="recent-heading">
-              <div class="card-heading">
-                <div><span class="micro-label">PICK UP WHERE YOU LEFT OFF</span><h2 id="recent-heading">Recently in your studio</h2></div>
-                <button class="quiet-link" type="button" data-view="library">View library <span aria-hidden="true">→</span></button>
-              </div>
-              <div id="dashboard-recent" class="dashboard-recent" aria-live="polite">
-                <div class="empty-state empty-recent">
-                  <span class="empty-icon" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M11 8.5h13l6 6v17H11v-23Z"/><path d="M24 8.5v6h6M16 20h9M16 24.5h9M16 29h5"/></svg></span>
-                  <div><strong>Your recent lectures will land here.</strong><span>Open the library to find a topic to explore.</span></div>
-                </div>
-              </div>
-            </section>
-            <aside class="principle-card" aria-label="A note on learning">
-              <span class="principle-symbol" aria-hidden="true">“</span>
-              <p>Build a little clarity<br>into every study session.</p>
-              <span class="principle-caption">THE STUDIO APPROACH <span lang="ar" dir="rtl">· تعلّم</span></span>
-              <span class="principle-lines" aria-hidden="true"></span>
-            </aside>
+            <div class="practice-home-entry">
+              <a class="practice-home-card practice-home-card--primary" data-practice-mode="ospe" href="./practice.html?mode=ospe&amp;subject=oph">
+                <span class="practice-home-card-top"><span class="practice-home-icon" aria-hidden="true">▧</span><span><h3>العملي بالصور — OSPE</h3><p>تصفّح الصورة وحاول الإجابة، ثم راجع التفاصيل المتاحة.</p></span></span>
+                <span class="practice-home-cta">ابدأ التدريب <span aria-hidden="true">←</span></span>
+              </a>
+              <a class="practice-home-card" data-practice-mode="mcq" href="./practice.html?mode=mcq&amp;subject=oph">
+                <span class="practice-home-card-top"><span class="practice-home-icon" aria-hidden="true">☷</span><span><h3>أسئلة MCQ</h3><p>اختر إجابتك أولًا؛ ثم راجع المفتاح والشرح المتاحين.</p></span></span>
+                <span class="practice-home-cta">ابدأ الأسئلة <span aria-hidden="true">←</span></span>
+              </a>
+            </div>
+            <p class="practice-home-note">المحاضرات والملفات الأصلية ما زالت محفوظة في <button class="quiet-link" type="button" data-view="library">مكتبة المحاضرات</button>.</p>
           </div>
         </section>
 

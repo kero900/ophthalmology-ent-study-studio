@@ -37,8 +37,10 @@
     if (toolsSubject) toolsSubject.textContent = name.toUpperCase();
     const morningLink = document.getElementById('morning-review-nav');
     if (morningLink) morningLink.hidden = activeSubject !== 'oph';
-    const dashboardIntro = document.getElementById('dashboard-page-intro');
-    if (dashboardIntro) dashboardIntro.textContent = `A focused ${name} space for original lecture sources, separate question practice, audio, and study tools.`;
+    document.querySelectorAll('[data-practice-mode]').forEach(link => {
+      const mode = link.dataset.practiceMode === 'mcq' ? 'mcq' : 'ospe';
+      link.setAttribute('href', `./practice.html?mode=${mode}&subject=${activeSubject}`);
+    });
     const welcomeIntro = document.getElementById('welcome-intro');
     if (welcomeIntro) welcomeIntro.textContent = `Open the ${name} lecture archive, then move into focused question review whenever you’re ready.`;
     const libraryIntro = document.getElementById('library-page-intro');
