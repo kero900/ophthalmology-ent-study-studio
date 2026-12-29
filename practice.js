@@ -138,27 +138,33 @@
     const current = total ? appState.position + 1 : 0;
     $('#practice-position').textContent = total ? `${appState.mode === 'ospe' ? 'المحطة' : 'السؤال'} ${current} من ${total}` : 'لا توجد أسئلة';
     $('#question-number').textContent = total ? `${current} / ${total}` : '0 / 0';
-    const statuses = Object.values(appState.answers);
+    $('#jump-number').max = String(total);
+    const visual = appState.mode === 'ospe' && appState.subject === 'oph';
+    const reviewed = appState.records.filter((item) => visual
+      ? Boolean(appState.answers[item.id]?.revealed)
+      : Boolean(appState.answers[item.id]?.checked)).length;
     const bar = document.querySelector('.progress-track');
     const fill = $('#progress-fill');
-    const percent = total ? Math.round(current * 100 / total) : 0;
+    const percent = total ? Math.round(reviewed * 100 / total) : 0;
     bar.setAttribute('aria-valuenow', String(percent));
+    bar.setAttribute('aria-valuetext', `${reviewed} من ${total} · ${percent}%`);
     fill.style.width = `${percent}%`;
-    if (appState.mode === 'ospe' && appState.subject === 'oph') {
-      const knew = statuses.filter((item) => item && item.rating === 'knew').length;
-      const review = statuses.filter((item) => item && item.rating === 'review').length;
-      $('#practice-progress-text').textContent = `187 صورة OSPE رسمية · عرفتُها: ${knew} · أراجعها: ${review}`;
+    if (visual) {
+      const knew = appState.records.filter((item) => appState.answers[item.id]?.rating === 'knew').length;
+      const review = appState.records.filter((item) => appState.answers[item.id]?.rating === 'review').length;
+      $('#practice-progress-text').textContent = `${total} صورة OSPE · راجعت: ${reviewed} · عرفتها: ${knew} · أراجعها: ${review}`;
     } else {
       const checked = appState.records.filter((item) => appState.answers[item.id]?.checked);
       const graded = checked.filter((item) => keyFor(item));
       const correct = graded.filter((item) => appState.answers[item.id]?.selected === keyFor(item)).length;
-      $('#practice-progress-text').textContent = `${appState.records.length} سؤالًا · أُجيب عنها: ${checked.length}${graded.length ? ` · صحيح: ${correct} من ${graded.length}` : ''}`;
+      const unkeyed = checked.length - graded.length;
+      $('#practice-progress-text').textContent = `${total} سؤالًا · أُجيب عنها: ${checked.length}${graded.length ? ` · صحيح: ${correct} من ${graded.length}` : ''}${unkeyed ? ` · بلا مفتاح موثّق: ${unkeyed}` : ''}`;
     }
   }
 
   function imageMarkup(record, alt) {
     if (!record.image) return '';
-    return `<figure class="question-image-wrap"><img class="question-image" src="${escapeHtml(assetPath(record.image))}" alt="${escapeHtml(alt)}" loading="eager" decoding="async"><figcaption class="image-label">${escapeHtml(alt)}</figcaption></figure>`;
+    return `<figure class="question-image-wrap"><img class="question-image" src="${escapeHtml(assetPath(record.image))}" alt="${escapeHtml(alt)}" loading="eager" decoding="async"><figcaption class="image-label"><span>${escapeHtml(alt)}</span><button class="image-enlarge" type="button" data-enlarge-image>تكبير الصورة</button></figcaption></figure>`;
   }
 
   function sourceLine(record) {
@@ -210,12 +216,13 @@
       feedback = `<section class="feedback-panel is-unknown" aria-live="polite"><h3>لا يوجد مفتاح موثّق لهذا السؤال</h3><p>لن تُحسب إجابتك صوابًا أو خطأً. احتفظت بمكان السؤال ومحتوى المصدر كما هو.</p>${record.evidence ? `<p>${escapeHtml(record.evidence)}</p>` : ''}<p class="feedback-source">${escapeHtml(sourceLine(record))}</p></section>`;
     }
     const action = !checked ? `<div class="answer-actions"><button class="primary-action" type="button" data-check ${selected ? '' : 'disabled'}>تحقق من إجابتي</button></div>` : '';
+    const retry = checked ? '<div class="answer-actions"><button class="secondary-action" type="button" data-retry>أعد محاولة هذا السؤال</button></div>' : '';
     return `<article class="question-card">
       <div class="question-topline"><span class="source-chip">${mode === 'ospe' ? 'عملي مصوّر · OSPE' : 'اختيار من متعدد · MCQ'}</span><span class="kind-chip">${escapeHtml(record.lecture || record.topic || subjectName())}</span></div>
       <h2 class="question-title" lang="en" dir="ltr">${escapeHtml(record.stem || 'Question prompt not available.')}</h2>
       ${imageMarkup(record, mode === 'ospe' ? 'صورة سؤال عملي من أرشيف ENT' : 'صورة مرفقة بالسؤال')}
       <div class="answer-options" role="group" aria-label="خيارات الإجابة">${optionsMarkup}</div>
-      ${action}${feedback}
+      ${action}${feedback}${retry}
     </article>`;
   }
 
@@ -236,6 +243,17 @@
     stage.innerHTML = appState.mode === 'ospe' && appState.subject === 'oph'
       ? renderVisual(record, saved)
       : renderMcq(record, saved, appState.mode);
+    stage.setAttribute('aria-labelledby', appState.mode === 'mcq' ? 'mode-mcq' : 'mode-ospe');
+    stage.querySelectorAll('[data-enlarge-image]').forEach((button) => button.addEventListener('click', () => {
+      const source = button.closest('figure')?.querySelector('img');
+      const dialog = $('#image-dialog');
+      const preview = $('#image-dialog-preview');
+      if (!source || !dialog || !preview) return;
+      preview.src = source.currentSrc || source.src;
+      preview.alt = source.alt;
+      if (typeof dialog.showModal === 'function') dialog.showModal();
+      else dialog.setAttribute('open', '');
+    }));
     stage.querySelectorAll('[data-choice]').forEach((button) => button.addEventListener('click', () => {
       const current = appState.answers[record.id] || {};
       appState.answers[record.id] = { ...current, selected: button.dataset.choice, checked: false };
@@ -249,6 +267,12 @@
       if (!current.selected) { notice.textContent = 'اختر إجابة أولًا.'; return; }
       appState.answers[record.id] = { ...current, checked: true };
       notice.textContent = '';
+      saveProgress();
+      render();
+    });
+    const retryButton = stage.querySelector('[data-retry]');
+    if (retryButton) retryButton.addEventListener('click', () => {
+      delete appState.answers[record.id];
       saveProgress();
       render();
     });
@@ -274,7 +298,7 @@
     saveProgress();
     notice.textContent = '';
     render();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   function start() {
@@ -300,6 +324,40 @@
     }));
     $('#previous-question').addEventListener('click', () => move(-1));
     $('#next-question').addEventListener('click', () => move(1));
+    $('#jump-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const input = $('#jump-number');
+      const target = Number(input.value);
+      if (!Number.isInteger(target) || target < 1 || target > appState.records.length) {
+        notice.textContent = `اختر رقمًا من 1 إلى ${appState.records.length}.`;
+        return;
+      }
+      appState.position = target - 1;
+      saveProgress();
+      notice.textContent = '';
+      input.value = '';
+      input.closest('details').open = false;
+      render();
+      stage.focus({preventScroll: true});
+      stage.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+    const dialog = $('#image-dialog');
+    const dialogClose = $('#image-dialog-close');
+    if (dialog && dialogClose) {
+      const closeDialog = () => {
+        if (typeof dialog.close === 'function') dialog.close();
+        else dialog.removeAttribute('open');
+      };
+      dialogClose.addEventListener('click', closeDialog);
+      dialog.addEventListener('click', (event) => { if (event.target === dialog) closeDialog(); });
+    }
+    modeButtons.forEach((button, index) => button.addEventListener('keydown', (event) => {
+      const nextIndex = event.key === 'ArrowLeft' ? index + 1 : event.key === 'ArrowRight' ? index - 1 : -1;
+      if (nextIndex < 0 || nextIndex >= modeButtons.length) return;
+      event.preventDefault();
+      modeButtons[nextIndex].focus();
+      modeButtons[nextIndex].click();
+    }));
     render();
   }
 

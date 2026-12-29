@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f5f7f4">
   <meta name="description" content="تدرّب على صور OSPE وأسئلة MCQ الموجودة في مواد Ophthalmology وENT.">
   <title>اختبر نفسك | Clinical Study Studio</title>
-  <link rel="stylesheet" href="./practice.css?v=20261229">
+  <link rel="stylesheet" href="./practice.css?v=20261229b">
 </head>
 <body>
   <header class="practice-header">
@@ -30,17 +30,18 @@
         </select>
       </label>
       <div class="mode-switch" role="tablist" aria-label="نوع الاختبار">
-        <button class="mode-tab is-active" id="mode-ospe" type="button" role="tab" aria-selected="true" data-mode="ospe">العملي بالصور <small>OSPE</small></button>
-        <button class="mode-tab" id="mode-mcq" type="button" role="tab" aria-selected="false" data-mode="mcq">أسئلة <small>MCQ</small></button>
+        <button class="mode-tab is-active" id="mode-ospe" type="button" role="tab" aria-controls="question-stage" aria-selected="true" data-mode="ospe">العملي بالصور <small>OSPE</small></button>
+        <button class="mode-tab" id="mode-mcq" type="button" role="tab" aria-controls="question-stage" aria-selected="false" data-mode="mcq">أسئلة <small>MCQ</small></button>
       </div>
     </section>
 
     <section class="progress-panel" aria-live="polite">
       <div class="progress-copy"><strong id="practice-position">السؤال 1</strong><span id="practice-progress-text">جاري التحضير…</span></div>
-      <div class="progress-track" role="progressbar" aria-label="تقدم الاختبار" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress-fill"></span></div>
+      <div class="progress-track" role="progressbar" aria-label="نسبة الأسئلة التي تمّت مراجعتها" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0%"><span id="progress-fill"></span></div>
+      <details class="jump-details"><summary>اذهب إلى رقم معيّن</summary><form id="jump-form" class="jump-form"><label for="jump-number">رقم السؤال أو المحطة</label><input id="jump-number" type="number" inputmode="numeric" min="1" step="1" required><button type="submit">اذهب</button></form></details>
     </section>
 
-    <section id="question-stage" class="question-stage" aria-live="polite" aria-label="السؤال"></section>
+    <section id="question-stage" class="question-stage" role="tabpanel" aria-labelledby="mode-ospe" aria-live="polite" aria-label="السؤال" tabindex="0"></section>
 
     <nav class="question-nav" aria-label="التنقل بين الأسئلة">
       <button id="previous-question" class="nav-button" type="button">السابق</button>
@@ -55,9 +56,14 @@
     </footer>
   </main>
 
+  <dialog id="image-dialog" class="image-dialog" aria-label="عرض صورة السؤال بشكل أكبر">
+    <button id="image-dialog-close" class="image-dialog-close" type="button">إغلاق الصورة</button>
+    <img id="image-dialog-preview" alt="">
+  </dialog>
+
   <script src="./study-data.js" defer></script>
   <script src="./ent-ospe-data.js" defer></script>
   <script src="./morning-review/osce-data.js" defer></script>
-  <script src="./practice.js?v=20261229" defer></script>
+  <script src="./practice.js?v=20261229b" defer></script>
 </body>
 </html>
