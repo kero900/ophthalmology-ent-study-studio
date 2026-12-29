@@ -34,8 +34,11 @@
 
   function buildControls() {
     if (activeSubject() === 'ent') {
-      const questionCount = Array.isArray(window.ENTOSPEQuestions) ? window.ENTOSPEQuestions.length : 0;
-      controls.innerHTML = `<div class="study-controls__heading"><div><p class="study-eyebrow">ENT question bank</p><h2 class="study-controls__title">Separate MCQ / OSPE practice</h2></div><p class="study-controls__summary">${questionCount} deduplicated past/additional questions are available below. These are questions, not OSCE station checklists.</p></div><button type="button" class="study-nav-button" data-go-ent-bank>Open ENT question bank ↓</button>`;
+      const questions = Array.isArray(window.ENTOSPEQuestions) ? window.ENTOSPEQuestions : [];
+      const questionCount = questions.length;
+      const pastCount = questions.filter((question) => question.kind === 'past').length;
+      const extraCount = questions.filter((question) => question.kind === 'extra').length;
+      controls.innerHTML = `<div class="study-controls__heading"><div><p class="study-eyebrow">ENT question bank</p><h2 class="study-controls__title">Separate MCQ / OSPE practice</h2></div><p class="study-controls__summary">${questionCount} questions (${pastCount} past, ${extraCount} additional) are available below. Some stems repeat in the original bank. These are questions, not OSCE station checklists.</p></div><button type="button" class="study-nav-button" data-go-ent-bank>Open ENT question bank ↓</button>`;
       return;
     }
     const lectureOptions = Array.from(new Set(allRecords().filter((item) => /^L\d\d$/.test(item.unit || '')).map((item) => item.unit))).sort();

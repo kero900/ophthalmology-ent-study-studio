@@ -74,7 +74,7 @@
       headingBlock.appendChild(make("p", "ospe-eyebrow", "CLINICAL STUDY STUDIO  /  PRACTICE"));
       headingBlock.appendChild(make("h2", "ospe-title", `Original ${subjectLabel()} MCQ / OSPE bank`));
       headingBlock.appendChild(make("p", "ospe-intro", subjectKey() === "ent"
-        ? `Practice from ${visibleQuestions.length} deduplicated ENT past/additional question records. Key status is preserved; this is not an OSCE station/checklist bank.`
+        ? `Practice from ${visibleQuestions.length} ENT past/additional question records. Some stems repeat. Key status is preserved; this is not an OSCE station/checklist bank.`
         : `Practice from the preserved Ophthalmology OSPE set (${visibleQuestions.length} questions). Answer keys and source evidence are retained from the original bank.`));
       header.appendChild(headingBlock);
       shell.appendChild(header);

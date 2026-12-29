@@ -270,9 +270,12 @@
     }).join("");
     var sourceCount = ENT_DATA.reduce(function (sum, lecture) { return sum + ((SOURCE_PDFS[lecture.id] || []).length); }, 0);
     var summary = el("#ent-coverage-summary");
-    if (summary) summary.textContent = ENT_DATA.length + " archive entries · " + pagesTotal().toLocaleString() + " pages · " + sourceCount + " source PDF records";
+    if (summary) summary.textContent = ENT_DATA.length + " lecture entries · " + pagesTotal().toLocaleString() + " slide pages · " + sourceCount + " source PDF records";
+    var questions = Array.isArray(window.ENTOSPEQuestions) ? window.ENTOSPEQuestions : [];
+    var pastCount = questions.filter(function (question) { return question.kind === "past"; }).length;
+    var extraCount = questions.filter(function (question) { return question.kind === "extra"; }).length;
     var availability = el("#ent-coverage-availability");
-    if (availability) availability.textContent = "The separate ENT bank contains " + (Array.isArray(window.ENTOSPEQuestions) ? window.ENTOSPEQuestions.length : 0) + " deduplicated MCQ/OSPE questions (98 past, 6 additional). There is no separate ENT OSCE station/checklist bank or previous-cohort notes set in this archive.";
+    if (availability) availability.textContent = "The separate ENT bank contains " + questions.length + " MCQ/OSPE questions (" + pastCount + " past, " + extraCount + " additional); some stems repeat. This archive has no separate ENT OSCE station/checklist bank or previous-cohort notes set.";
   }
   function cardMarkup(lecture) {
     var status = getStatus(lecture.id);
